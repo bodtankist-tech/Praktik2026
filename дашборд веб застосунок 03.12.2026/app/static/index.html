@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дашборд навчального архіву</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Облік документів навчального архіву</h1>
+      <p class="sub">Інформаційно-аналітичний дашборд · синтетичні дані</p>
+    </div>
+    <span id="updated" class="updated"></span>
+  </header>
+
+  <main>
+    <!-- Блок 1. Ключові показники -->
+    <section class="kpis">
+      <div class="kpi"><span class="kpi-label">Усього документів</span><span id="kpi-total" class="kpi-value">–</span></div>
+      <div class="kpi"><span class="kpi-label">Загальний обсяг, МБ</span><span id="kpi-mb" class="kpi-value">–</span></div>
+      <div class="kpi"><span class="kpi-label">Великих (≥ 10 МБ)</span><span id="kpi-large" class="kpi-value">–</span></div>
+      <div class="kpi"><span class="kpi-label">Розділів архіву</span><span id="kpi-sections" class="kpi-value">–</span></div>
+    </section>
+
+    <!-- Блок 2. Діаграми -->
+    <section class="charts">
+      <div class="panel">
+        <h2>Документи за розділами</h2>
+        <div id="chart-sections" class="hbars"></div>
+        <p class="note">Помаранчевим виділено розділи з кількістю понад 2</p>
+      </div>
+      <div class="panel">
+        <h2>Надходження за місяцями</h2>
+        <div id="chart-timeline" class="vbars"></div>
+      </div>
+    </section>
+
+    <!-- Блок 3. Реєстр документів з фільтрами -->
+    <section class="panel">
+      <div class="table-head">
+        <h2>Реєстр архівних документів</h2>
+        <div class="filters">
+          <label>Розділ
+            <select id="f-section"><option value="">Усі</option></select>
+          </label>
+          <label>Мін. розмір, МБ
+            <input id="f-size" type="number" min="0" value="0">
+          </label>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>№</th><th>Назва</th><th>Розділ</th><th>Розмір, МБ</th><th>Дата архівування</th></tr>
+        </thead>
+        <tbody id="docs-body"></tbody>
+      </table>
+    </section>
+
+    <!-- Блок 4. Додавання документа -->
+    <section class="panel">
+      <h2>Додати документ</h2>
+      <form id="add-form" class="add-form">
+        <input id="a-title" placeholder="Назва документа" required>
+        <input id="a-size" type="number" min="0" placeholder="Розмір, МБ" required>
+        <select id="a-section" required></select>
+        <button type="submit">Додати</button>
+        <span id="a-msg" class="msg"></span>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

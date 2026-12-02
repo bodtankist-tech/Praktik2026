@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="1000" height="760" font-family="Arial, sans-serif">
+  <rect width="1000" height="760" fill="#fff"/>
+  <text x="500" y="30" text-anchor="middle" font-size="20" font-weight="bold">Ескіз дашборду «Облік документів навчального архіву» (варіант 8)</text>
+
+  <g fill="none" stroke="#222" stroke-width="2">
+    <!-- рамка екрана -->
+    <rect x="40" y="50" width="920" height="690" rx="6"/>
+    <!-- шапка -->
+    <rect x="40" y="50" width="920" height="50" fill="#e6e6e6"/>
+    <!-- KPI -->
+    <rect x="60" y="115" width="210" height="70"/>
+    <rect x="285" y="115" width="210" height="70"/>
+    <rect x="510" y="115" width="210" height="70"/>
+    <rect x="735" y="115" width="205" height="70"/>
+    <!-- діаграми -->
+    <rect x="60" y="200" width="430" height="200"/>
+    <rect x="510" y="200" width="430" height="200"/>
+    <!-- таблиця -->
+    <rect x="60" y="415" width="880" height="225"/>
+    <!-- форма -->
+    <rect x="60" y="655" width="880" height="65"/>
+  </g>
+
+  <!-- шапка -->
+  <text x="60" y="81" font-size="15" font-weight="bold">Заголовок: Облік документів навчального архіву</text>
+  <text x="940" y="81" font-size="13" text-anchor="end">Час оновлення</text>
+
+  <!-- KPI тексти -->
+  <g font-size="13">
+    <text x="72" y="138">Усього документів</text><text x="72" y="170" font-size="24" font-weight="bold">N</text>
+    <text x="297" y="138">Загальний обсяг, МБ</text><text x="297" y="170" font-size="24" font-weight="bold">Σ</text>
+    <text x="522" y="138">Великих (≥ 10 МБ)</text><text x="522" y="170" font-size="24" font-weight="bold">N</text>
+    <text x="747" y="138">Розділів архіву</text><text x="747" y="170" font-size="24" font-weight="bold">N</text>
+  </g>
+
+  <!-- горизонтальна діаграма -->
+  <text x="72" y="222" font-size="14" font-weight="bold">Документи за розділами</text>
+  <g font-size="12" fill="#222">
+    <text x="72" y="255">Розділ 1</text><rect x="160" y="243" width="260" height="16" fill="#d98324"/>
+    <text x="72" y="285">Розділ 2</text><rect x="160" y="273" width="170" height="16" fill="#d98324"/>
+    <text x="72" y="315">Розділ 3</text><rect x="160" y="303" width="150" height="16" fill="#d98324"/>
+    <text x="72" y="345">Розділ 4</text><rect x="160" y="333" width="100" height="16" fill="#777"/>
+  </g>
+  <text x="72" y="385" font-size="11" fill="#444">горизонтальна стовпчикова; помаранчеві — розділи &gt; 2 док. (HAVING)</text>
+
+  <!-- вертикальна діаграма -->
+  <text x="522" y="222" font-size="14" font-weight="bold">Надходження за місяцями</text>
+  <line x1="540" y1="370" x2="920" y2="370" stroke="#222"/>
+  <g fill="#888">
+    <rect x="560" y="345" width="50" height="25"/>
+    <rect x="650" y="260" width="50" height="110"/>
+    <rect x="740" y="320" width="50" height="50"/>
+    <rect x="830" y="290" width="50" height="80"/>
+  </g>
+  <g font-size="11" text-anchor="middle">
+    <text x="585" y="385">міс. 1</text><text x="675" y="385">міс. 2</text>
+    <text x="765" y="385">міс. 3</text><text x="855" y="385">міс. 4</text>
+  </g>
+
+  <!-- таблиця -->
+  <text x="72" y="440" font-size="14" font-weight="bold">Реєстр архівних документів</text>
+  <g fill="none" stroke="#222">
+    <rect x="590" y="425" width="160" height="24"/>
+    <rect x="770" y="425" width="155" height="24"/>
+  </g>
+  <text x="598" y="442" font-size="12">Фільтр: розділ ▼</text>
+  <text x="778" y="442" font-size="12">Фільтр: мін. МБ</text>
+  <g font-size="12" font-weight="bold">
+    <rect x="72" y="460" width="856" height="26" fill="#e6e6e6"/>
+    <text x="80" y="478">№</text><text x="120" y="478">Назва</text><text x="440" y="478">Розділ</text>
+    <text x="660" y="478">Розмір, МБ</text><text x="780" y="478">Дата архівування</text>
+  </g>
+  <g stroke="#bbb">
+    <line x1="72" y1="512" x2="928" y2="512"/><line x1="72" y1="538" x2="928" y2="538"/>
+    <line x1="72" y1="564" x2="928" y2="564"/><line x1="72" y1="590" x2="928" y2="590"/>
+  </g>
+  <rect x="72" y="487" width="856" height="25" fill="#fbe9d2"/>
+  <text x="80" y="628" font-size="11" fill="#444">рядки з розміром ≥ 10 МБ підсвічено (WHERE size_mb &gt;= 10); дані з JOIN двох таблиць</text>
+
+  <!-- форма -->
+  <text x="72" y="677" font-size="14" font-weight="bold">Додати документ</text>
+  <g fill="none" stroke="#222">
+    <rect x="72" y="688" width="360" height="24"/>
+    <rect x="445" y="688" width="140" height="24"/>
+    <rect x="598" y="688" width="200" height="24"/>
+  </g>
+  <rect x="812" y="688" width="110" height="24" fill="#333"/>
+  <g font-size="12">
+    <text x="80" y="705">Назва</text><text x="453" y="705">Розмір, МБ</text>
+    <text x="606" y="705">Розділ ▼</text><text x="867" y="705" fill="#fff" text-anchor="middle">Додати</text>
+  </g>
+
+  <!-- виноски-номери блоків -->
+  <g font-size="13" font-weight="bold" fill="#b23a2a">
+    <text x="18" y="155">①</text><text x="18" y="300">②</text>
+    <text x="18" y="530">③</text><text x="18" y="695">④</text>
+  </g>
+</svg>
