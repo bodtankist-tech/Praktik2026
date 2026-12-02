@@ -38,7 +38,9 @@ def can_import(*modules):
 
 def pip_install(*packages):
     say(f"     Встановлення {', '.join(packages)}...")
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", *packages])
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q",
+                    "--disable-pip-version-check", "--no-warn-script-location",
+                    *packages])
     # щоб щойно встановлене (зокрема в папку користувача) імпортувалося одразу
     site.addsitedir(site.getusersitepackages())
     importlib.invalidate_caches()
