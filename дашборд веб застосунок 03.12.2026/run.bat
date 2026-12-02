@@ -1,31 +1,14 @@
 @echo off
-chcp 65001 >nul
+rem Double-click launcher for the archive dashboard (all logic is in start.py)
 cd /d "%~dp0"
-set PGCLIENTENCODING=UTF8
-
-rem --- шукаємо psql ---
-set "PSQL=psql"
-where psql >nul 2>&1 || for /d %%D in ("C:\Program Files\PostgreSQL\*") do set "PSQL=%%D\bin\psql.exe"
-
-set /p PGPASSWORD=Введіть пароль користувача postgres: 
-
-echo.
-echo [1/3] Встановлення бібліотек Python...
-python -m pip install -q -r requirements.txt
-
-echo [2/3] Перевірка бази archive_db...
-"%PSQL%" -U postgres -h localhost -tAc "SELECT 1 FROM pg_database WHERE datname='archive_db'" | findstr 1 >nul
-if errorlevel 1 (
-  echo База не знайдена - створюю і заповнюю тестовими даними...
-  "%PSQL%" -U postgres -h localhost -c "CREATE DATABASE archive_db"
-  "%PSQL%" -U postgres -h localhost -d archive_db -q -f sql\archive_db.sql
-) else (
-  echo База вже існує.
+set "PY="
+py -3 -c "import sys" >nul 2>&1 && set "PY=py -3"
+if not defined PY python -c "import sys" >nul 2>&1 && set "PY=python"
+if not defined PY (
+  echo [ERROR] Python not found. Install it from https://www.python.org
+  echo         and tick "Add python.exe to PATH".
+  pause
+  exit /b 1
 )
-
-echo [3/3] Запуск сервера: http://127.0.0.1:8000  (зупинити - Ctrl+C)
-set "DATABASE_URL=postgresql://postgres:%PGPASSWORD%@localhost:5432/archive_db"
-start "" cmd /c "timeout /t 3 >nul & start http://127.0.0.1:8000"
-cd app
-python -m uvicorn main:app
+%PY% start.py %*
 pause

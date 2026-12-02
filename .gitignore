@@ -19,3 +19,6 @@ Thumbs.db
 
 # Локальні налаштування Claude Code
 .claude/
+
+# База SQLite, яку дашборд створює автоматично
+archive.db

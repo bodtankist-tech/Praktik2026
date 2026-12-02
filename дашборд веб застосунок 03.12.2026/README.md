@@ -17,8 +17,21 @@
 3. **Реєстр документів:** таблиця з фільтрами за розділом і мінімальним розміром; великі документи підсвічено.
 4. **Форма додавання документа.**
 
-## Швидкий запуск (Windows)
-Двічі клацнути `run.bat`, ввести пароль postgres. Скрипт встановить бібліотеки, за потреби створить і заповнить базу `archive_db`, запустить сервер і відкриє http://127.0.0.1:8000.
+## Швидкий запуск на будь-якому комп'ютері
+Потрібен лише Python 3.8+ (і інтернет для першого встановлення бібліотек).
+```
+git clone --depth 1 https://github.com/bodtankist-tech/Praktik2026.git
+python Praktik2026/dashboard.py
+```
+Або двічі клацнути `run.bat` у цій теці, або виконати тут `python start.py`.
+
+Скрипт [`start.py`](start.py):
+1. встановлює `fastapi`, `uvicorn`, `psycopg2-binary`, якщо їх немає;
+2. підключається до PostgreSQL (спершу пробує пароль `postgres`, інакше питає), за потреби створює базу `archive_db` і заповнює її з `sql/archive_db.sql`;
+3. якщо PostgreSQL не встановлений або пароль невідомий (Enter без пароля), працює з вбудованою SQLite: файл `app/archive.db` створюється з того самого SQL-скрипту;
+4. запускає сервер на першому вільному порту від 8000 і відкриває браузер.
+
+Параметри: `--sqlite` — одразу без PostgreSQL; `--reset` — повернути тестові дані до початкових.
 
 ## Запуск вебзастосунку вручну
 ```bash
@@ -31,9 +44,9 @@ pip install -r requirements.txt
 
 # 3. Сервер (вказати свій пароль postgres)
 cd app
-set DATABASE_URL=postgresql://postgres:ПАРОЛЬ@localhost:5432/archive_db      # Windows (cmd)
-# export DATABASE_URL=postgresql://postgres:ПАРОЛЬ@localhost:5432/archive_db # Linux/macOS
-uvicorn main:app --reload
+set PGPASSWORD=ПАРОЛЬ          # Windows (cmd); PowerShell: $env:PGPASSWORD="ПАРОЛЬ"
+# export PGPASSWORD=ПАРОЛЬ     # Linux/macOS
+uvicorn main:app --reload      # без PostgreSQL: set DB_ENGINE=sqlite
 ```
 Відкрити: http://127.0.0.1:8000  ·  документація API: http://127.0.0.1:8000/docs
 
