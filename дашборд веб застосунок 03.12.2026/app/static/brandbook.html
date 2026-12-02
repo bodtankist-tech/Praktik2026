@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Брендбук дашборду — графічний стиль ЗСУ</title>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    .bb { max-width: 1060px; margin: 0 auto; width: 100%; }
+    .bb p, .bb li { font-size: var(--fs-body); line-height: 1.55; }
+    .bb h3 { font-size: var(--fs-label); margin: 18px 0 8px; }
+    .src { font-size: var(--fs-note); color: var(--c-text-muted); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .sign { display: flex; align-items: center; gap: 14px; padding: 26px 22px; border-radius: var(--radius); }
+    .sign svg { width: 40px; height: 56px; flex: none; }
+    .sign .nm { font-weight: 600; font-size: 17px; line-height: 1.15; }
+    .sign-sep { width: 1px; align-self: stretch; }
+    .sign.dark { background: var(--zsu-mundyr); color: #fff; }
+    .sign.dark svg { fill: var(--zsu-zoloto); }
+    .sign.dark .sign-sep { background: rgba(255,255,255,.25); }
+    .sign.light { background: #fff; color: var(--zsu-mundyr); border: 1px solid var(--c-line); }
+    .sign.light svg { fill: var(--zsu-mundyr); }
+    .sign.light .sign-sep { background: var(--c-border); }
+    .cap { font-size: var(--fs-note) !important; color: var(--c-text-muted); margin-top: 6px; }
+    .main-color { border-radius: var(--radius); color: #fff; padding: 18px; min-height: 140px;
+                  display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+    .main-color b { font-size: 20px; }
+    .main-color span { font-size: var(--fs-label); opacity: .9; }
+    .chip { display: inline-block; width: 18px; height: 18px; vertical-align: middle; border-radius: 1px; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .sw { border: 1px solid var(--c-line); border-radius: var(--radius); overflow: hidden; }
+    .sw div { height: 44px; border-bottom: 1px solid var(--c-line); }
+    .bb .sw p { margin: 6px 8px; font-size: var(--fs-note); line-height: 1.35; }
+    .font-row { display: flex; align-items: baseline; gap: 18px; padding: 8px 0; border-bottom: 1px solid var(--c-line); }
+    .font-row span:first-child { width: 120px; flex: none; font-size: var(--fs-note); color: var(--c-text-muted); }
+    .font-row span:last-child { font-size: 20px; }
+    .no { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; margin: 0; }
+    .no li::before { content: "✕  "; color: var(--c-danger); font-weight: 700; }
+    .yes li::marker { color: var(--zsu-zoloto); }
+    .demo-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 800px) { .grid2, .grid3, .no { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <!-- Тризуб (один раз), далі підставляється через <use> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="tryzub" viewBox="0 0 100 140">
+      <path d="M0,18 C14,24 22,36 22,60 L24,95 L0,95 Z"/>
+      <path d="M100,18 C86,24 78,36 78,60 L76,95 L100,95 Z"/>
+      <path d="M50,0 C42,10 38,22 39,32 L42,95 L58,95 L61,32 C62,22 58,10 50,0 Z"/>
+      <path d="M0,95 H100 V110 H0 Z"/>
+      <path d="M40,110 L60,110 C58,122 54,132 50,140 C46,132 42,122 40,110 Z"/>
+    </symbol>
+  </svg>
+
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 100 140" fill="#F39200" role="img" aria-label="Тризуб"><use href="#tryzub"/></svg>
+      <span class="brand-name">Навчальний<br>архів</span>
+      <span class="brand-sep"></span>
+      <div>
+        <h1>Брендбук дашборду</h1>
+        <p class="sub">Графічний стиль за Керівництвом ЗСУ (ред. 20.02.2024)</p>
+      </div>
+    </div>
+    <div class="top-right"><a href="/">← До дашборду</a></div>
+  </header>
+
+  <main class="bb">
+    <!-- 1 -->
+    <section class="panel">
+      <h2>1. Основа</h2>
+      <p>Стиль дашборду побудовано за документом <b>«Керівництво з використання графічного стилю
+        у візуальній комунікації Збройних Сил України»</b> (редакція від 20.02.2024).
+        Базові принципи стилю: <b>простота, стильність, історичність і стриманість</b> (с. 5).</p>
+      <p>Дашборд — навчальний проєкт. Офіційний логотип ЗСУ в ньому <b>не використано</b>:
+        його застосовують лише з дозволу Генерального штабу (с. 21). Натомість використано знак,
+        який Керівництво дозволяє створювати підрозділам: Військовий Тризуб і назва підрозділу (с. 70–71).</p>
+      <p class="src">Усі кольори, шрифти й розміри задано в одному місці — змінних CSS на початку
+        файлу <code>static/style.css</code>. Зміна змінної змінює і дашборд, і цю сторінку.</p>
+    </section>
+
+    <!-- 2 -->
+    <section class="panel">
+      <h2>2. Знак</h2>
+      <p>Знак складається з Військового Тризуба, вертикального розділювача та назви «Навчальний архів»,
+        набраної UAF Sans Semibold у два рядки (с. 70–71).</p>
+      <div class="grid2">
+        <div>
+          <div class="sign dark">
+            <svg viewBox="0 0 100 140"><use href="#tryzub"/></svg>
+            <span class="sign-sep"></span>
+            <span class="nm">Навчальний<br>архів</span>
+          </div>
+          <p class="cap">Основний варіант: золотий тризуб і білий напис на «Мундирі» (шапка дашборду)</p>
+        </div>
+        <div>
+          <div class="sign light">
+            <svg viewBox="0 0 100 140"><use href="#tryzub"/></svg>
+            <span class="sign-sep"></span>
+            <span class="nm">Навчальний<br>архів</span>
+          </div>
+          <p class="cap">Варіант на білому тлі: знак і напис кольором «Мундир»</p>
+        </div>
+      </div>
+      <h3>Заборонено (с. 20)</h3>
+      <ul class="no">
+        <li>розтягувати або стискати знак</li>
+        <li>змінювати шрифт напису</li>
+        <li>змінювати кольори знака</li>
+        <li>розміщувати темний знак на темному тлі</li>
+        <li>переставляти елементи знака</li>
+        <li>додавати тіні, обведення, ефекти</li>
+      </ul>
+      <p class="src">Іконка вкладки браузера (<code>static/logo.svg</code>) — золотий тризуб на квадраті «Мундир».</p>
+    </section>
+
+    <!-- 3 -->
+    <section class="panel">
+      <h2>3. Кольори</h2>
+      <p>«Мундир» — основний колір для всіх, хто не має власного кольору виду чи роду військ;
+        «Золото» — допоміжний, для акцентів (с. 10).</p>
+      <div class="grid2">
+        <div class="main-color" style="background:#4D4634">
+          <b>Мундир — основний</b>
+          <span>HEX #4D4634 · RGB 77 70 52<br>CMYK 0 10 40 84 · Pantone 5815 C</span>
+        </div>
+        <div class="main-color" style="background:#F39200">
+          <b>Золото — допоміжний</b>
+          <span>HEX #F39200 · RGB 243 146 0<br>CMYK 0 50 100 0 · Pantone 137 C</span>
+        </div>
+      </div>
+
+      <h3>Кольори видів і окремих родів військ (довідково, с. 10)</h3>
+      <table>
+        <thead><tr><th></th><th>Вид / рід</th><th>Назва кольору</th><th>HEX</th><th>RGB</th><th>CMYK</th><th>Pantone</th></tr></thead>
+        <tbody>
+          <tr><td><span class="chip" style="background:#6A653A"></span></td><td>СВ</td><td>Степ</td><td>#6A653A</td><td>106 101 58</td><td>70 61 92 0</td><td>5753 C</td></tr>
+          <tr><td><span class="chip" style="background:#293757"></span></td><td>ПС</td><td>Грозове небо</td><td>#293757</td><td>41 55 87</td><td>92 77 38 34</td><td>534 C</td></tr>
+          <tr><td><span class="chip" style="background:#111224"></span></td><td>ВМС</td><td>Ескадра</td><td>#111224</td><td>17 18 36</td><td>60 40 30 90</td><td>2965 C</td></tr>
+          <tr><td><span class="chip" style="background:#707276"></span></td><td>ССО</td><td>Сталь</td><td>#707276</td><td>112 114 118</td><td>14 9 5 63</td><td>Cool Grey 9 C</td></tr>
+          <tr><td><span class="chip" style="background:#035C6B"></span></td><td>МП</td><td>Морська хвиля</td><td>#035C6B</td><td>3 92 107</td><td>100 55 50 0</td><td>5473 C</td></tr>
+          <tr><td><span class="chip" style="background:#671318"></span></td><td>ДШВ</td><td>Марун</td><td>#671318</td><td>103 19 24</td><td>35 100 80 55</td><td>491 C</td></tr>
+          <tr><td><span class="chip" style="background:#E52421"></span></td><td>ВСП</td><td>Світло-червоний</td><td>#E52421</td><td>229 36 33</td><td>0 95 91 0</td><td>Red 032 C</td></tr>
+          <tr><td><span class="chip" style="background:#444A38"></span></td><td>СТрО</td><td>Олива</td><td>#444A38</td><td>68 74 56</td><td>53 35 60 65</td><td>7736 C</td></tr>
+        </tbody>
+      </table>
+      <p class="src">Дашборд не належить до окремого виду військ, тому основний колір — «Мундир».</p>
+
+      <h3>Похідні відтінки інтерфейсу (значення читаються наживо зі style.css)</h3>
+      <div id="swatches" class="swatches"></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="panel">
+      <h2>4. Шрифти</h2>
+      <p>Базовий шрифт ЗСУ — <b>UAF Sans</b> (автор Дмитро Растворцев) у накресленнях Regular, Medium,
+        Semibold і Bold (с. 12). Церемоніальний шрифт Volja в інтерфейсі не використовується.
+        Якщо UAF Sans не встановлено на комп'ютері, браузер підставляє Segoe UI або Arial.</p>
+      <div class="font-row"><span>Regular 400</span><span style="font-weight:400">Облік документів архіву 0123456789</span></div>
+      <div class="font-row"><span>Medium 500</span><span style="font-weight:500">Облік документів архіву 0123456789</span></div>
+      <div class="font-row"><span>Semibold 600</span><span style="font-weight:600">Облік документів архіву 0123456789</span></div>
+      <div class="font-row"><span>Bold 700</span><span style="font-weight:700">Облік документів архіву 0123456789</span></div>
+      <table>
+        <thead><tr><th>Елемент</th><th>Накреслення</th><th>Розмір</th></tr></thead>
+        <tbody>
+          <tr><td>Заголовок сторінки</td><td>Bold</td><td>22 px</td></tr>
+          <tr><td>Заголовок панелі</td><td>Bold, «Мундир»</td><td>16 px</td></tr>
+          <tr><td>Цифра показника (KPI)</td><td>Bold</td><td>34 px</td></tr>
+          <tr><td>Назва в знаку, шапка таблиці</td><td>Semibold</td><td>13–14 px</td></tr>
+          <tr><td>Основний текст</td><td>Regular</td><td>14 px</td></tr>
+          <tr><td>Підписи, примітки</td><td>Regular</td><td>12–13 px</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5 -->
+    <section class="panel">
+      <h2>5. Інфографіка та показники</h2>
+      <div class="grid2">
+        <ul class="yes">
+          <li>Цифра — Bold, означення — Regular (с. 163).</li>
+          <li>Не більше 6 показників в одному блоці (с. 164); у дашборді — 4.</li>
+          <li>Великі цифри подаються без іконок (с. 165).</li>
+          <li>Тло — «Мундир», акцент (означення) — «Золото».</li>
+          <li>Діаграми: стовпці «Мундир», перевищення порогу — «Золото».</li>
+          <li>Другорядні стовпці — «Мундир» з прозорістю 60 % (с. 105).</li>
+        </ul>
+        <div class="demo-kpis">
+          <div class="kpi"><span class="kpi-label">Усього документів</span><span class="kpi-value">16</span></div>
+          <div class="kpi"><span class="kpi-label">Загальний обсяг, МБ</span><span class="kpi-value">258</span></div>
+          <div class="kpi"><span class="kpi-label">Великих (≥ 10 МБ)</span><span class="kpi-value">8</span></div>
+          <div class="kpi"><span class="kpi-label">Розділів архіву</span><span class="kpi-value">5</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="panel">
+      <h2>6. Елементи інтерфейсу</h2>
+      <div class="grid3">
+        <div>
+          <p><b>Кнопка</b></p>
+          <button type="button">Додати</button>
+          <p class="cap">«Мундир», білий текст; при наведенні — чорний</p>
+        </div>
+        <div>
+          <p><b>Поле введення</b></p>
+          <input placeholder="Назва документа">
+          <p class="cap">Рамка — «Мундир» 40 %, кути 2 px</p>
+        </div>
+        <div>
+          <p><b>Повідомлення</b></p>
+          <p class="msg ok">Документ додано</p>
+          <p class="msg err">Помилка додавання</p>
+        </div>
+      </div>
+      <p class="src">Кути заокруглені мінімально (2 px), тіні ледь помітні — стриманість за Керівництвом.</p>
+    </section>
+
+    <!-- 7 -->
+    <section class="panel">
+      <h2>7. Подання даних</h2>
+      <ul class="yes">
+        <li>Числа в таблицях вирівнюються праворуч; дата — ДД.ММ.РРРР ГГ:ХХ.</li>
+        <li>Рядки великих документів (≥ 10 МБ) підсвічуються «Золотом» 12 %.</li>
+        <li>Червоний («Світло-червоний») — лише для повідомлень про помилки.</li>
+        <li>Дані в дашборді синтетичні, навчальні.</li>
+      </ul>
+      <p class="src">Джерело: Керівництво з використання графічного стилю у візуальній комунікації ЗСУ, ред. 20.02.2024.
+        Концепція та дизайн — солдат Іщик Т.; шрифт UAF Sans — Растворцев Д.</p>
+    </section>
+  </main>
+
+  <script>
+    // Похідні кольори беруться наживо зі змінних style.css
+    const names = {
+      "--c-accent-light": "Мундир 60 % — другорядні стовпці",
+      "--c-highlight-bg": "Золото 12 % — підсвітка рядків",
+      "--c-danger": "Світло-червоний — помилки",
+      "--c-bg": "Тло сторінки",
+      "--c-surface": "Панелі",
+      "--c-surface-alt": "Шапка таблиці",
+      "--c-line": "Лінії, доріжки",
+      "--c-border": "Рамки полів",
+      "--c-text": "Основний текст",
+      "--c-text-muted": "Підписи",
+    };
+    const css = getComputedStyle(document.documentElement);
+    const box = document.getElementById("swatches");
+    for (const [v, label] of Object.entries(names)) {
+      const el = document.createElement("div");
+      el.className = "sw";
+      el.innerHTML = `<div style="background:var(${v})"></div>` +
+        `<p><b>${label}</b><br>${v}<br>${css.getPropertyValue(v).trim()}</p>`;
+      box.appendChild(el);
+    }
+  </script>
+</body>
+</html>

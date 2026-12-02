@@ -101,12 +101,12 @@ async function addDoc(event) {
   });
   if (res.ok) {
     msg.textContent = "Документ додано";
-    msg.style.color = "#556b2f";
+    msg.className = "msg ok";
     event.target.reset();
     await refreshAll();
   } else {
     msg.textContent = "Помилка додавання";
-    msg.style.color = "#b23a2a";
+    msg.className = "msg err";
   }
 }
 

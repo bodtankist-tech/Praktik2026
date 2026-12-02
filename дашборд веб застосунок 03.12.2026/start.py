@@ -19,6 +19,13 @@ import threading
 import webbrowser
 from pathlib import Path
 
+# Кирилиця у print не повинна валити програму, якщо вивід іде у файл/канал
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(errors="replace")
+    except Exception:
+        pass
+
 ROOT = Path(__file__).resolve().parent
 SQL_SCRIPT = ROOT / "sql" / "archive_db.sql"
 SQLITE_FILE = ROOT / "app" / "archive.db"

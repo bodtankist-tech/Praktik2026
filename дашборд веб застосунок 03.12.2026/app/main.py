@@ -11,6 +11,7 @@
 """
 import os
 import sqlite3
+import sys
 from pathlib import Path
 from typing import Optional
 
@@ -18,6 +19,13 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+
+# Кирилиця у print не повинна валити програму, якщо вивід іде у файл/канал
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(errors="replace")
+    except Exception:
+        pass
 
 BASE_DIR = Path(__file__).parent
 STATIC_DIR = BASE_DIR / "static"
@@ -98,6 +106,12 @@ class DocIn(BaseModel):
 @app.get("/")
 def index():
     return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/brandbook")
+def brandbook():
+    """Брендбук: фірмовий стиль дашборду."""
+    return FileResponse(STATIC_DIR / "brandbook.html")
 
 
 @app.get("/api/summary")
