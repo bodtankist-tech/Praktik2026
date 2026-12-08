@@ -292,7 +292,7 @@
       html += '<td class="num"><b>' + f(c.weights[i]) + "</b></td></tr>";
     });
     html += '</table><div class="formula">λmax = ' + f(c.lambda_max) + ";   CI = (λmax − n)/(n − 1) = " + f(c.CI) + ";   RI(" + c.n + ") = " + f(c.RI, 2) + ";   CR = CI/RI = " + f(c.CR) + "</div>" +
-      (c.consistent ? '<div class="note ok">Матриця узгоджена (CR &lt; 0,10).</div>' : '<div class="note bad">Матриця неузгоджена. Перегляньте судження, обведене червоним: «' + h(bl[2][hint.i]) + " над " + h(bl[2][hint.j]) + "» = " + lbl(hint.a_ij) + ", узгоджене значення ≈ " + f(hint.suggested, 2) + ".</div>") + "</div>";
+      (c.consistent ? '<div class="note ok">Матриця узгоджена (CR &lt; 0,10).</div>' : '<div class="note warn">Матриця неузгоджена. Перегляньте судження, обведене червоним: «' + h(bl[2][hint.i]) + " над " + h(bl[2][hint.j]) + "» = " + lbl(hint.a_ij) + ", узгоджене значення ≈ " + f(hint.suggested, 2) + ".</div>") + "</div>";
     // ранги експертів
     html += '<div class="panel"><h3 style="margin-top:0">Ранги критеріїв за експертами (для W Кендалла)</h3><div class="scroll"><table><tr><th>Критерій</th>' + full.individual.map(function (d) { return '<th class="num">' + h(d.id) + "</th>"; }).join("") + '<th class="num">Σ рангів</th><th class="num">Вага AIJ</th></tr>';
     p.criteria.forEach(function (cr, j) {
@@ -447,7 +447,11 @@
     var r = S.res, p = S.problem, m = S.ui.sensMethod, k = S.ui.sensCrit, w = r.weights, tv = S.ui.sensT === null ? w[k] : S.ui.sensT;
     var Xa = r.evaluation.admitted_idx.map(function (i) { return p.scores[i]; }), t = VK.types(p);
     var path = VK.sensitivity.weightPath(Xa, w, k, m, t, { smin: p.scale_min, smax: p.scale_max, v: S.set.v, points: 101 });
-    var series = r.admitted_codes.map(function (c, i) { return { name: c, values: path.scores.map(function (s) { return s[i]; }), bold: c === r.bounds[m].leader }; });
+    var others = CH.SERIES.filter(function (c) { return c !== CH.COLORS.accent; }), oi = 0;
+    var series = r.admitted_codes.map(function (c, i) {
+      var isL = c === r.bounds[m].leader;   // лідер – «Золото», решта – «Мундир» і кольори родів військ
+      return { name: c, values: path.scores.map(function (s) { return s[i]; }), bold: isL, color: isL ? CH.COLORS.accent : others[oi++ % others.length] };
+    });
     var row = r.bounds[m].rows[k];
     $("#sens-chart").innerHTML = CH.lines(path.grid, series, { title: m + ": оцінки при зміні ваги " + p.criteria[k].code, xlabel: "вага критерію " + p.criteria[k].code, marker: tv, base: w[k], band: [row.lo, row.hi] });
     var wn = VK.sensitivity.reweight(w, k, Math.min(tv, 1 - 1e-9)), ev = VK.evaluate(p, wn, m, S.set.v);

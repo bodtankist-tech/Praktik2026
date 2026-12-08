@@ -2,8 +2,10 @@
 (function (root) {
   "use strict";
   var NS = "http://www.w3.org/2000/svg";
-  var C = { ink: "#1B1B1F", muted: "#6E6A5E", line: "#E2E0DA", main: "#4D4634", accent: "#F39200", bad: "#B3412E", soft: "#B8B5AD" };
-  var SERIES = ["#4D4634", "#F39200", "#2F6B8A", "#8A9A3A", "#9B4D6B", "#6E6A5E", "#3E8A72", "#C25E1F"];
+  // Кольори за Керівництвом ЗСУ (с. 10): «Мундир» – основні елементи, «Золото» – акцент (лідер, перевищення порогу),
+  // «Мундир» 60 % – другорядні. Для кількох рядів даних – кольори видів і родів військ з того ж Керівництва.
+  var C = { ink: "#1B1B1F", muted: "#6E6A5E", line: "#E2E0DA", main: "#4D4634", accent: "#F39200", bad: "#E52421", soft: "rgba(77,70,52,.6)" };
+  var SERIES = ["#4D4634", "#F39200", "#293757", "#035C6B", "#671318", "#6A653A", "#707276", "#444A38"];
   var fmt = function (x, d) { return (+x).toFixed(d === undefined ? 3 : d).replace(".", ","); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -56,7 +58,7 @@
       var lv = sr.values[sr.values.length - 1];
       s += '<text x="' + (W - pr + 6) + '" y="' + (y(lv) + 4) + '" class="ch-label" fill="' + col + '">' + esc(sr.name) + "</text>";
     });
-    if (opt.marker !== undefined) s += '<line x1="' + x(opt.marker) + '" x2="' + x(opt.marker) + '" y1="' + pt + '" y2="' + (H - pb) + '" stroke="' + C.bad + '" stroke-dasharray="4 3" stroke-width="1.5"/>';
+    if (opt.marker !== undefined) s += '<line x1="' + x(opt.marker) + '" x2="' + x(opt.marker) + '" y1="' + pt + '" y2="' + (H - pb) + '" stroke="' + C.main + '" stroke-dasharray="5 3" stroke-width="1.5"/>';
     if (opt.base !== undefined) s += '<line x1="' + x(opt.base) + '" x2="' + x(opt.base) + '" y1="' + pt + '" y2="' + (H - pb) + '" stroke="' + C.muted + '" stroke-dasharray="2 3"/>';
     return s + "</svg>";
   }

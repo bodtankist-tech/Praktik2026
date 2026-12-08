@@ -1,134 +1,164 @@
-/* «ВЕКТОР-ІТ Лаб». Палітра — за Керівництвом з графічного стилю ЗСУ (як у дашборді ІТ ІАЗ): «Мундир» і «Золото». */
+/* =====================================================================
+   «ВЕКТОР-ІТ Лаб». Фірмовий стиль за «Керівництвом з використання
+   графічного стилю у візуальній комунікації ЗСУ» (ред. 20.02.2024),
+   як у дашборді ІТ ІАЗ (../../дашборд веб застосунок 03.12.2026).
+   Усі кольори, шрифти й розміри інтерфейсу беруться лише звідси.
+   ===================================================================== */
 :root {
-  --zsu-mundyr: #4D4634;
-  --zsu-zoloto: #F39200;
-  --c-primary: var(--zsu-mundyr);
-  --c-accent: var(--zsu-zoloto);
-  --c-accent-bg: rgba(243, 146, 0, .12);
-  --c-bg: #F3F2EF;
-  --c-surface: #FFFFFF;
-  --c-surface-alt: #EDEBE6;
-  --c-line: #E2E0DA;
-  --c-border: #B8B5AD;
-  --c-text: #1B1B1F;
-  --c-muted: #6E6A5E;
-  --c-ok: #2E6B3F; --c-ok-bg: #E4F1E6;
-  --c-bad: #B3412E; --c-bad-bg: #FBE7E3;
-  --c-warn-bg: #FBF1D9;
-  --font: "UAF Sans", "Segoe UI", system-ui, Arial, sans-serif;
+  /* Кольори ЗСУ (Керівництво, с. 10) */
+  --zsu-mundyr: #4D4634;   /* «Мундир» — основний колір комунікації ЗСУ */
+  --zsu-zoloto: #F39200;   /* «Золото» — допоміжний колір, акценти */
+
+  /* Ролі в інтерфейсі */
+  --c-primary:      var(--zsu-mundyr);          /* шапка, кнопки, KPI, стовпці */
+  --c-accent:       var(--zsu-zoloto);          /* лідер, активна вкладка, увага */
+  --c-primary-60:   rgba(77, 70, 52, .6);       /* Мундир 60 % — другорядні елементи (с. 105) */
+  --c-accent-bg:    rgba(243, 146, 0, .12);     /* Золото 12 % — підсвітка рядків */
+  --c-danger:       #E52421;                    /* «Світло-червоний» — лише помилки */
+  --c-danger-bg:    rgba(229, 36, 33, .08);
+  --c-bg:           #F3F2EF;                    /* нейтральний фон (Мундир 6 %) */
+  --c-surface:      #FFFFFF;                    /* білі панелі */
+  --c-surface-alt:  #EDEBE6;                    /* шапка таблиці (Мундир 10 %) */
+  --c-line:         #E2E0DA;                    /* лінії (Мундир 15 %) */
+  --c-border:       #B8B5AD;                    /* рамки полів (Мундир 40 %) */
+  --c-text:         #1B1B1F;
+  --c-muted:        #6E6A5E;                    /* підписи (Мундир 80 %) */
+
+  /* Типографіка: UAF Sans (с. 12); якщо шрифт не встановлено — системний */
+  --font: "UAF Sans", "Segoe UI", Arial, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs-h1: 22px; --fs-h2: 16px; --fs-kpi: 34px;
+  --fs-body: 14px; --fs-label: 13px; --fs-note: 12px;
+
+  /* Форма: стримано, кути 2 px, тіні ледь помітні */
   --radius: 2px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .06);
+  --gap: 18px; --page-pad: 28px;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--c-bg); color: var(--c-text); font: 14px/1.45 var(--font); }
+html, body { margin: 0; background: var(--c-bg); color: var(--c-text); font: var(--fs-body)/1.45 var(--font); }
 a { color: var(--c-primary); }
-h1 { font-size: 20px; margin: 0; }
-h2 { font-size: 17px; margin: 0 0 10px; }
-h3 { font-size: 15px; margin: 18px 0 8px; }
+h1 { font-size: var(--fs-h1); font-weight: 700; margin: 0; }
+h2 { font-size: var(--fs-h2); font-weight: 700; margin: 0 0 12px; color: var(--c-primary); }
+h3 { font-size: var(--fs-label); font-weight: 600; margin: 18px 0 8px; color: var(--c-primary); }
 p { margin: 6px 0; }
 .muted { color: var(--c-muted); }
-.small { font-size: 12px; }
+.small { font-size: var(--fs-note); }
 .mono { font-family: var(--mono); }
 
-/* шапка */
-header.top { background: var(--c-primary); color: #fff; padding: 12px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; border-bottom: 4px solid var(--c-accent); }
-header.top .brand { display: flex; flex-direction: column; }
-header.top .brand small { opacity: .8; font-size: 12px; }
-.switch { margin-left: auto; display: flex; gap: 0; border: 1px solid rgba(255,255,255,.5); }
-.switch button { background: transparent; color: #fff; border: 0; padding: 7px 16px; cursor: pointer; font: inherit; }
-.switch button.on { background: var(--c-accent); color: #1B1B1F; font-weight: 600; }
+/* ---------- шапка зі знаком (Військовий Тризуб + назва, с. 70–71) */
+header.top { background: var(--c-primary); color: #fff; padding: 16px var(--page-pad); display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand svg { width: 30px; height: 42px; flex: none; }
+.brand-name { font-weight: 600; font-size: var(--fs-label); line-height: 1.15; }
+.brand-sep { width: 1px; align-self: stretch; background: rgba(255, 255, 255, .25); }
+.sub { margin: 4px 0 0; font-size: var(--fs-label); opacity: .75; }
+.switch { margin-left: auto; display: flex; border: 1px solid rgba(255, 255, 255, .4); border-radius: var(--radius); }
+.switch button { background: transparent; color: #fff; border: 0; padding: 7px 18px; cursor: pointer; font: inherit; font-size: var(--fs-label); }
+.switch button:hover { background: rgba(0, 0, 0, .25); }
+.switch button.on { background: var(--c-accent); color: var(--c-text); font-weight: 600; }
 
-/* вкладки */
-nav.tabs { display: flex; gap: 2px; padding: 0 24px; background: var(--c-surface-alt); border-bottom: 1px solid var(--c-border); overflow-x: auto; }
-nav.tabs button { background: transparent; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; font: inherit; color: var(--c-muted); cursor: pointer; white-space: nowrap; }
-nav.tabs button.on { color: var(--c-text); border-bottom-color: var(--c-accent); font-weight: 600; background: var(--c-surface); }
-main { padding: 18px 24px 60px; max-width: 1400px; margin: 0 auto; }
+/* ---------- вкладки */
+nav.tabs { display: flex; gap: 2px; padding: 0 var(--page-pad); background: var(--c-surface); box-shadow: var(--shadow); overflow-x: auto; }
+nav.tabs button { background: transparent; border: 0; border-bottom: 3px solid transparent; padding: 11px 14px; font: inherit; color: var(--c-muted); cursor: pointer; white-space: nowrap; }
+nav.tabs button:hover { color: var(--c-text); }
+nav.tabs button.on { color: var(--c-primary); border-bottom-color: var(--c-accent); font-weight: 600; }
+main { padding: 20px var(--page-pad) 60px; max-width: 1440px; margin: 0 auto; }
 
-/* панелі */
-.panel { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 16px; }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+/* ---------- панелі */
+.panel { background: var(--c-surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; margin-bottom: var(--gap); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
 @media (max-width: 980px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
-.kpi { background: var(--c-surface); border: 1px solid var(--c-line); border-top: 3px solid var(--c-primary); padding: 10px 14px; }
-.kpi b { display: block; font-size: 26px; line-height: 1.2; }
-.kpi span { color: var(--c-muted); font-size: 12px; }
-.kpi.accent { border-top-color: var(--c-accent); }
 
-/* таблиці */
-table { border-collapse: collapse; width: 100%; font-size: 13px; }
-th, td { border: 1px solid var(--c-line); padding: 5px 7px; text-align: left; vertical-align: top; }
+/* ---------- показники: тло «Мундир», цифра Bold, означення «Золото» (с. 163–165) */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: var(--gap); }
+.kpi { background: var(--c-primary); color: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.kpi b { font-size: var(--fs-kpi); font-weight: 700; line-height: 1; }
+.kpi span { font-size: var(--fs-label); color: var(--zsu-zoloto); }
+
+/* ---------- таблиці: числа праворуч */
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-label); }
+th, td { border-bottom: 1px solid var(--c-line); padding: 6px 9px; text-align: left; vertical-align: top; }
 th { background: var(--c-surface-alt); font-weight: 600; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 td.c, th.c { text-align: center; }
 tr.lead td { background: var(--c-accent-bg); }
 tr.out td { color: var(--c-muted); }
 .scroll { overflow-x: auto; }
-td.pass { background: var(--c-ok-bg); }
-td.fail { background: var(--c-bad-bg); color: var(--c-bad); font-weight: 600; }
+td.pass { color: var(--c-primary); }
+td.pass::after { content: " ✓"; }
+td.fail { background: var(--c-accent-bg); font-weight: 700; }
+td.fail::after { content: " ✕"; }
 td.assume { text-decoration: underline dotted var(--c-muted); }
 td.thr { box-shadow: inset 0 0 0 2px var(--c-accent); }
 
-/* форми */
-select, input[type=number], input[type=text] { font: inherit; padding: 3px 5px; border: 1px solid var(--c-border); border-radius: var(--radius); background: #fff; }
-input[type=number] { width: 70px; }
-input.w-ok { background: var(--c-ok-bg); border-color: var(--c-ok); }
-input.w-bad { background: var(--c-bad-bg); border-color: var(--c-bad); }
-button.btn { font: inherit; padding: 6px 14px; background: var(--c-primary); color: #fff; border: 0; border-radius: var(--radius); cursor: pointer; }
-button.btn.alt { background: var(--c-surface); color: var(--c-text); border: 1px solid var(--c-border); }
-button.btn.acc { background: var(--c-accent); color: #1B1B1F; font-weight: 600; }
+/* ---------- елементи керування */
+input, select { font: inherit; font-size: var(--fs-body); padding: 4px 6px; border: 1px solid var(--c-border); border-radius: var(--radius); background: #fff; color: var(--c-text); }
+input:focus, select:focus { outline: 2px solid var(--c-accent); outline-offset: -1px; }
+input[type=number] { width: 72px; }
+input.w-ok { border-color: var(--c-primary); background: var(--c-surface-alt); }
+input.w-bad { border-color: var(--c-danger); background: var(--c-danger-bg); }
+button.btn { font: inherit; font-size: var(--fs-body); padding: 7px 16px; background: var(--c-primary); color: #fff; border: 0; border-radius: var(--radius); cursor: pointer; }
+button.btn:hover { background: #000; }
+button.btn.alt { background: var(--c-surface); color: var(--c-primary); box-shadow: inset 0 0 0 1px var(--c-border); }
+button.btn.alt:hover { box-shadow: inset 0 0 0 1px var(--c-primary); background: var(--c-surface-alt); }
+button.btn.acc { background: var(--c-accent); color: var(--c-text); font-weight: 600; }
+button.btn.acc:hover { background: #000; color: #fff; }
 button.btn:disabled { opacity: .5; cursor: default; }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
-label.opt { display: inline-flex; gap: 6px; align-items: center; }
-.seg { display: inline-flex; border: 1px solid var(--c-border); }
-.seg button { border: 0; background: #fff; padding: 5px 12px; font: inherit; cursor: pointer; }
+label.opt { display: inline-flex; gap: 6px; align-items: center; font-size: var(--fs-label); }
+.seg { display: inline-flex; box-shadow: inset 0 0 0 1px var(--c-border); border-radius: var(--radius); }
+.seg button { border: 0; background: transparent; padding: 6px 12px; font: inherit; font-size: var(--fs-label); cursor: pointer; color: var(--c-text); }
+.seg button:hover { background: var(--c-surface-alt); }
 .seg button.on { background: var(--c-primary); color: #fff; }
 input[type=range] { width: 260px; accent-color: var(--c-accent); }
+details summary { cursor: pointer; color: var(--c-primary); font-size: var(--fs-label); margin-top: 8px; }
 
-/* повідомлення */
-.note { padding: 8px 12px; border-left: 4px solid var(--c-primary); background: var(--c-surface-alt); margin: 8px 0; }
-.note.warn { border-color: var(--c-accent); background: var(--c-warn-bg); }
-.note.bad { border-color: var(--c-bad); background: var(--c-bad-bg); }
-.note.ok { border-color: var(--c-ok); background: var(--c-ok-bg); }
-.tag { display: inline-block; padding: 0 6px; border-radius: 2px; font-size: 12px; background: var(--c-surface-alt); }
-.tag.ok { background: var(--c-ok-bg); color: var(--c-ok); }
-.tag.bad { background: var(--c-bad-bg); color: var(--c-bad); }
-.tag.demo { background: var(--c-warn-bg); color: #7A5200; font-weight: 600; }
-.formula { font-family: var(--mono); background: var(--c-surface-alt); padding: 6px 10px; margin: 6px 0; white-space: pre-wrap; font-size: 13px; }
+/* ---------- повідомлення: червоний — лише помилки */
+.note { padding: 8px 12px; border-left: 4px solid var(--c-primary); background: var(--c-surface-alt); margin: 8px 0; font-size: var(--fs-label); border-radius: var(--radius); }
+.note.ok { border-color: var(--c-primary); }
+.note.warn { border-color: var(--c-accent); background: var(--c-accent-bg); }
+.note.bad { border-color: var(--c-danger); background: var(--c-danger-bg); }
+.tag { display: inline-block; padding: 0 6px; border-radius: var(--radius); font-size: var(--fs-note); background: var(--c-surface-alt); color: var(--c-text); text-decoration: none; }
+.tag.ok { background: var(--c-surface-alt); color: var(--c-primary); }
+.tag.bad { background: var(--c-accent); color: var(--c-text); font-weight: 600; }
+.tag.demo { background: var(--c-accent); color: var(--c-text); font-weight: 700; letter-spacing: .02em; }
+.formula { font-family: var(--mono); background: var(--c-surface-alt); padding: 6px 10px; margin: 6px 0; white-space: pre-wrap; font-size: var(--fs-label); border-radius: var(--radius); }
 
-/* діаграми */
-svg.chart { width: 100%; height: auto; display: block; }
-.ch-title { font-size: 13px; font-weight: 600; fill: var(--c-text); }
+/* ---------- діаграми */
+svg.chart { width: 100%; height: auto; display: block; font-family: var(--font); }
+.ch-title { font-size: 13px; font-weight: 700; fill: var(--c-primary); }
 .ch-label { font-size: 12px; fill: var(--c-text); }
 .ch-tick { font-size: 11px; fill: var(--c-muted); }
-.ch-val { font-size: 11px; fill: var(--c-text); }
+.ch-val { font-size: 11px; font-weight: 600; fill: var(--c-text); }
 
-/* матриця МАІ */
+/* ---------- матриця МАІ */
 table.pcm td, table.pcm th { text-align: center; }
-table.pcm select { width: 64px; }
+table.pcm select { width: 66px; }
 table.pcm td.diag { background: var(--c-surface-alt); }
 table.pcm td.low { color: var(--c-muted); }
-table.pcm td.hint { box-shadow: inset 0 0 0 2px var(--c-bad); }
+table.pcm td.hint { box-shadow: inset 0 0 0 2px var(--c-accent); background: var(--c-accent-bg); }
 
-/* тренажер */
-.levels { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
-.levels button { font: inherit; padding: 6px 10px; border: 1px solid var(--c-border); background: #fff; cursor: pointer; min-width: 44px; }
-.levels button.on { border-color: var(--c-primary); background: var(--c-primary); color: #fff; }
-.levels button.done { border-color: var(--c-ok); }
-.levels button.done::after { content: " ✓"; color: var(--c-ok); }
-.levels button.on.done::after { color: #fff; }
+/* ---------- тренажер */
+.levels { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.levels button { font: inherit; font-size: var(--fs-label); padding: 7px 12px; border: 0; box-shadow: inset 0 0 0 1px var(--c-border); background: #fff; cursor: pointer; border-radius: var(--radius); }
+.levels button:hover { box-shadow: inset 0 0 0 1px var(--c-primary); }
+.levels button.on { background: var(--c-primary); color: #fff; box-shadow: none; }
+.levels button.done::after { content: " ✓"; color: var(--c-accent); font-weight: 700; }
 .task-q { font-size: 15px; }
-.answer { display: grid; grid-template-columns: max-content 110px 1fr; gap: 6px 10px; align-items: center; margin: 10px 0; }
-.answer .fb { font-size: 13px; }
-.fb.ok { color: var(--c-ok); }
-.fb.bad { color: var(--c-bad); }
+.answer { display: grid; grid-template-columns: max-content 120px 1fr; gap: 6px 10px; align-items: center; margin: 12px 0; }
+.answer label { font-size: var(--fs-label); }
+.fb { font-size: var(--fs-label); }
+.fb.ok { color: var(--c-primary); font-weight: 600; }
+.fb.bad { color: var(--c-danger); }
 
-footer { color: var(--c-muted); font-size: 12px; padding: 16px 24px; border-top: 1px solid var(--c-line); }
+footer { color: var(--c-muted); font-size: var(--fs-note); padding: 16px var(--page-pad); background: var(--c-surface); border-top: 3px solid var(--c-primary); }
 .hidden { display: none !important; }
 
 @media print {
-  header.top, nav.tabs, .noprint, footer { display: none !important; }
+  header.top, nav.tabs, .noprint, footer, #warnings { display: none !important; }
   body, main { background: #fff; padding: 0; }
-  .panel { border: 0; padding: 0; break-inside: avoid; }
-  section.tab { display: block !important; }
+  .panel { box-shadow: none; padding: 0; break-inside: avoid; }
+  .kpi { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
